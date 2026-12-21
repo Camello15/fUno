@@ -89,3 +89,7 @@ Para comprobar el modo sin conexión: activa el modo avión, registra 3 vueltas,
 - **La app repite la tabla de puntos** solo para la vista previa sin conexión. El resultado oficial es el del servidor.
 - **El catálogo está duplicado** en `backend/migrations/0002_catalog.sql` y `mobile/lib/data/catalog.dart`. Si cambia uno, cambia el otro.
 - **`async-trait`** se añadió al stack para poder usar `Arc<dyn RaceRepository>`.
+
+## Documentación y licencia
+
+Los diagramas están en [arquitectura.md](arquitectura.md). Código bajo [licencia MIT](LICENSE).
