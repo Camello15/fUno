@@ -1,0 +1,196 @@
+{
+  "app": "breakscale",
+  "version": 1,
+  "savedAt": "2026-12-21T00:00:00.000Z",
+  "name": "Fórmula Uno: despliegue",
+  "topology": {
+    "nodes": [
+      {
+        "id": "jugador",
+        "kind": "client",
+        "label": "Jugadores",
+        "x": 64,
+        "y": 176,
+        "config": {
+          "capacity": 1,
+          "serviceMs": 0,
+          "serviceCv": 0,
+          "queueLimit": 0,
+          "hitRate": 0,
+          "errorRate": 0,
+          "timeoutMs": 15000,
+          "retries": 0,
+          "rps": 50
+        }
+      },
+      {
+        "id": "app",
+        "kind": "service",
+        "label": "App Flutter",
+        "x": 336,
+        "y": 176,
+        "config": {
+          "capacity": 200,
+          "serviceMs": 2,
+          "serviceCv": 0.4,
+          "queueLimit": 256,
+          "hitRate": 0,
+          "errorRate": 0,
+          "timeoutMs": 0,
+          "retries": 0,
+          "rps": 0
+        }
+      },
+      {
+        "id": "sqlite",
+        "kind": "db",
+        "label": "SQLite",
+        "x": 336,
+        "y": 376,
+        "config": {
+          "capacity": 10,
+          "serviceMs": 2,
+          "serviceCv": 0.4,
+          "queueLimit": 256,
+          "hitRate": 0,
+          "errorRate": 0,
+          "timeoutMs": 0,
+          "retries": 0,
+          "rps": 0
+        }
+      },
+      {
+        "id": "api",
+        "kind": "service",
+        "label": "API Rust",
+        "x": 776,
+        "y": 176,
+        "config": {
+          "capacity": 64,
+          "serviceMs": 2,
+          "serviceCv": 0.4,
+          "queueLimit": 256,
+          "hitRate": 0,
+          "errorRate": 0,
+          "timeoutMs": 0,
+          "retries": 0,
+          "rps": 0
+        }
+      },
+      {
+        "id": "pg",
+        "kind": "db",
+        "label": "PostgreSQL 17",
+        "x": 1064,
+        "y": 176,
+        "config": {
+          "capacity": 5,
+          "serviceMs": 5,
+          "serviceCv": 0.4,
+          "queueLimit": 256,
+          "hitRate": 0,
+          "errorRate": 0,
+          "timeoutMs": 0,
+          "retries": 0,
+          "rps": 0
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "jugador->app",
+        "from": "jugador",
+        "to": "app",
+        "weight": 1
+      },
+      {
+        "id": "app->sqlite",
+        "from": "app",
+        "to": "sqlite",
+        "weight": 1
+      },
+      {
+        "id": "app->api",
+        "from": "app",
+        "to": "api",
+        "weight": 1,
+        "latencyMs": 40
+      },
+      {
+        "id": "api->pg",
+        "from": "api",
+        "to": "pg",
+        "weight": 1
+      }
+    ],
+    "annotations": [
+      {
+        "id": "s1",
+        "kind": "section",
+        "label": "Teléfono",
+        "x": 304,
+        "y": 112,
+        "width": 248,
+        "height": 392,
+        "tone": 0
+      },
+      {
+        "id": "s2",
+        "kind": "section",
+        "label": "Docker Compose",
+        "x": 744,
+        "y": 112,
+        "width": 536,
+        "height": 200,
+        "tone": 1
+      },
+      {
+        "id": "n0",
+        "kind": "note",
+        "text": "Fórmula Uno: despliegue",
+        "x": 64,
+        "y": 32,
+        "width": 520,
+        "size": "lg",
+        "bold": true
+      },
+      {
+        "id": "n1",
+        "kind": "note",
+        "text": "Guarda y lee siempre aquí, con o sin red.",
+        "x": 584,
+        "y": 392,
+        "width": 200,
+        "size": "sm"
+      },
+      {
+        "id": "n2",
+        "kind": "note",
+        "text": "HTTP/JSON, solo al pulsar Sincronizar",
+        "x": 568,
+        "y": 128,
+        "width": 160,
+        "size": "sm"
+      },
+      {
+        "id": "n3",
+        "kind": "note",
+        "text": "La API publica el puerto 8080. PostgreSQL no publica puerto: solo entra la API, con 5 conexiones como máximo. Datos en el volumen db-data.",
+        "x": 816,
+        "y": 344,
+        "width": 440,
+        "size": "sm"
+      },
+      {
+        "id": "n4",
+        "kind": "note",
+        "text": "Cargas y tiempos de ejemplo, no medidos.",
+        "x": 64,
+        "y": 544,
+        "width": 480,
+        "size": "sm",
+        "italic": true
+      }
+    ]
+  }
+}

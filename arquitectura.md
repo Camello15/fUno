@@ -28,6 +28,12 @@ flowchart LR
 - Las pantallas leen siempre de SQLite, nunca de la red.
 - Solo la API accede a PostgreSQL, que no publica su puerto.
 
+### Despliegue
+
+![Diagrama de despliegue: los jugadores usan la app Flutter, que guarda en SQLite dentro del teléfono y se comunica por HTTP con la API Rust; la API y PostgreSQL corren en Docker Compose](docs/despliegue.png)
+
+Hecho con [Breakscale](https://breakscale.tech/). Para editarlo o simular carga, ábrelo allí en *Menu → Your designs → Open a file* con [`docs/despliegue.breakscale`](docs/despliegue.breakscale). Las cargas y los tiempos son de ejemplo, no medidos. El simulador envía cada petición también a la API; en la app real eso solo ocurre al sincronizar.
+
 ## 2. Capas del backend
 
 Las flechas indican quién depende de quién.
