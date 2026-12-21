@@ -1,0 +1,34 @@
+# Credenciales solo para desarrollo local.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: funo
+      POSTGRES_PASSWORD: funo
+      POSTGRES_DB: funo
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    # No publica el 5432: solo la API la necesita, y así no choca con un
+    # PostgreSQL que ya esté corriendo en el equipo.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U funo -d funo -h 127.0.0.1"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      DATABASE_URL: postgres://funo:funo@db:5432/funo
+      BIND_ADDR: 0.0.0.0:8080
+    ports:
+      # Si el 8080 está ocupado: API_PORT=8088 docker compose up
+      - "${API_PORT:-8080}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:
