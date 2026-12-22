@@ -15,6 +15,7 @@ mobile/                  app Flutter offline-first
   lib/data/              SQLite, cliente HTTP y catálogo
   lib/logic/             sincronización, clasificación provisional y estado
   lib/ui/                pantallas
+  test/                  pruebas de sincronización, clasificación y app
 docker-compose.yml       API y PostgreSQL
 ```
 
