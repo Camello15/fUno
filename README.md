@@ -81,6 +81,15 @@ En Android, HTTP sin cifrar hacia cualquier servidor solo se permite en compilac
 
 Para comprobar el modo sin conexión: activa el modo avión, registra 3 vueltas, cierra y abre la app, y revisa el leaderboard. Después recupera la conexión y pulsa **Sincronizar**.
 
+## Demostración
+
+`demo.sh` comprueba en orden los criterios de aceptación: pruebas y clippy del backend, que `business/` no use `axum` ni `sqlx`, Docker Compose, los códigos de `POST /laps`, el lote enviado dos veces sin duplicar, el leaderboard y las pruebas de Flutter, incluida la de extremo a extremo. Se detiene en el primer paso que falle.
+
+```sh
+./demo.sh                  # API en el puerto 8080
+API_PORT=8088 ./demo.sh    # si el 8080 está ocupado
+```
+
 ## Decisiones
 
 - **Orden de clasificación en Rust, no en SQL.** Lee todas las vueltas del circuito en cada consulta. Es lo más claro y mantiene la regla en `business/`; con muchísimas vueltas convendría guardar la mejor de cada piloto.
