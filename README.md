@@ -9,6 +9,7 @@ backend/                 API en Rust (3 capas)
   src/persistence/       PostgreSQL
   src/presentation/      HTTP y JSON
   src/main.rs            conecta las capas
+blender/                 scripts enviados por el MCP de Blender y escena .blend
 mobile/                  app Flutter offline-first
   assets/                carro 3D (Blender → GLB) e imagen de respaldo
   lib/data/              SQLite, cliente HTTP y catálogo
@@ -89,6 +90,10 @@ Para comprobar el modo sin conexión: activa el modo avión, registra 3 vueltas,
 - **La app repite la tabla de puntos** solo para la vista previa sin conexión. El resultado oficial es el del servidor.
 - **El catálogo está duplicado** en `backend/migrations/0002_catalog.sql` y `mobile/lib/data/catalog.dart`. Si cambia uno, cambia el otro.
 - **`async-trait`** se añadió al stack para poder usar `Arc<dyn RaceRepository>`.
+
+## Modelo 3D (Blender MCP)
+
+El monoplaza se modeló en Blender a través del MCP `mcp-for-blender`. Los scripts, la escena `.blend` y los pasos para reproducirlo están en [blender/README.md](blender/README.md).
 
 ## Documentación y licencia
 
