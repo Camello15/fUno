@@ -15,7 +15,7 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
+        // Identificador propio de la app en Android.
         applicationId = "dev.funo.funo_mobile"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
@@ -31,8 +31,8 @@ android {
 
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
+            // Se firma con la clave de depuración: el taller no se publica en una tienda
+            // y así `flutter run --release` funciona sin configurar un almacén de claves.
             signingConfig = signingConfigs.getByName("debug")
         }
     }
